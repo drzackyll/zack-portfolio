@@ -8,13 +8,13 @@ export const roles = [
 
 export const experience = [
   {
-    date: "Jul 2025 — Apr 2026",
-    role: "Lead Analytics Consultant",
-    org: "Rescue.co",
-    note: "Owned the product lifecycle for a real-time emergency dispatch analytics platform across Kenya: requirements, roadmap, delivery and iteration.",
+    date: "Jul 2024 — Now",
+    role: "Independent consultant",
+    org: "Self-employed · Rescue.co · Optimal Dynamics",
+    note: "Rescue.co, Lead Analytics Consultant (Jul 2025 — Apr 2026): owned the product lifecycle for a real-time emergency dispatch analytics platform across Kenya, from requirements and roadmap through delivery and handover to the internal team. Optimal Dynamics (Jul 2024 — Apr 2025): contract React/TypeScript feature work, code review and architecture guidance after my full-time tenure.",
   },
   {
-    date: "Sep 2021 — Apr 2025",
+    date: "Sep 2021 — Jun 2024",
     role: "Senior Software Engineer / Tech Lead",
     org: "Optimal Dynamics",
     note: "Led frontend of AI Dispatching from concept to v1 in four months. Built and stewarded the React component library. Wrote user stories and ran sprints as team second-in-command.",
