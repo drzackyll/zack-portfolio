@@ -12,13 +12,20 @@ export interface WhatIDidItem {
   body: string;
 }
 
+export interface CaseStudyImage {
+  src: string;
+  /** Describes what the screenshot shows; these images carry content, so alt is required. */
+  alt: string;
+  /** CSS aspect-ratio, e.g. "3410/1780". */
+  aspect: string;
+  caption?: string;
+}
+
 export interface Chapter {
   number: string;
   title: string;
   body: string;
-  image?: string;
-  imageAspect?: string;
-  caption?: string;
+  image?: CaseStudyImage;
 }
 
 export interface CaseStudyProps {
@@ -27,7 +34,8 @@ export interface CaseStudyProps {
   lede: string;
   demo?: ReactNode;
   demoCaption?: string;
-  heroImage?: { src: string; aspect: string; caption: string };
+  /** Rendered with priority: it is the largest above-the-fold element. */
+  heroImage?: CaseStudyImage;
   facts: Fact[];
   whatIDid: WhatIDidItem[];
   chapters: Chapter[];
@@ -72,9 +80,15 @@ export function CaseStudy({
       {heroImage && (
         <div className="mx-6 md:mx-16">
           <div className="relative overflow-hidden rounded-xl border border-border-subtle shadow-md" style={{ aspectRatio: heroImage.aspect }}>
-            <Image src={heroImage.src} alt="" fill className="object-cover object-top" />
+            <Image
+              src={heroImage.src}
+              alt={heroImage.alt}
+              fill
+              priority
+              className="object-cover object-top"
+            />
           </div>
-          <p className="mt-3 font-sans text-sm text-muted">{heroImage.caption}</p>
+          {heroImage.caption && <p className="mt-3 font-sans text-sm text-muted">{heroImage.caption}</p>}
         </div>
       )}
 
@@ -90,7 +104,7 @@ export function CaseStudy({
       <div className="grid gap-8 px-6 py-16 md:grid-cols-[1fr_2fr] md:gap-16 md:px-16 md:py-[88px]">
         <div className="border-t border-[var(--text-strong)] pt-4">
           <p className="font-mono text-xs text-muted">00</p>
-          <p className="font-display text-[32px] font-semibold text-strong">What I did</p>
+          <h2 className="font-display text-[32px] font-semibold text-strong">What I did</h2>
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
           {whatIDid.map((item) => (
@@ -109,7 +123,7 @@ export function CaseStudy({
           <div key={chapter.number} className="grid gap-6 md:grid-cols-[1fr_2fr] md:gap-16">
             <div>
               <p className="font-mono text-xs text-muted">{chapter.number}</p>
-              <p className="font-display text-2xl font-semibold text-strong">{chapter.title}</p>
+              <h2 className="font-display text-2xl font-semibold text-strong">{chapter.title}</h2>
             </div>
             <div className="flex flex-col gap-5">
               <p className="font-sans text-lg leading-[31px] text-body">{chapter.body}</p>
@@ -117,11 +131,18 @@ export function CaseStudy({
                 <div>
                   <div
                     className="relative overflow-hidden rounded-xl shadow-md"
-                    style={{ aspectRatio: chapter.imageAspect }}
+                    style={{ aspectRatio: chapter.image.aspect }}
                   >
-                    <Image src={chapter.image} alt="" fill className="object-cover" />
+                    <Image
+                      src={chapter.image.src}
+                      alt={chapter.image.alt}
+                      fill
+                      className="object-cover"
+                    />
                   </div>
-                  {chapter.caption && <p className="mt-3 font-sans text-sm text-muted">{chapter.caption}</p>}
+                  {chapter.image.caption && (
+                    <p className="mt-3 font-sans text-sm text-muted">{chapter.image.caption}</p>
+                  )}
                 </div>
               )}
             </div>

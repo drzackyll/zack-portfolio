@@ -1,6 +1,14 @@
 import { Button, Icon } from "@zyne/ui";
 import { getColorRamp } from "@/lib/tokens";
 import { ZyneShowcase } from "@/components/zyne-showcase/ZyneShowcase";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Zyne design system",
+  description:
+    "Zyne is a quiet, accessibility-first React design system. Every text pairing meets WCAG AA, status is never colour alone, and motion stays under 260ms.",
+  path: "/zyne",
+});
 
 export default function ZynePage() {
   const plum = getColorRamp("plum");

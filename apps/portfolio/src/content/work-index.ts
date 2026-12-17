@@ -19,6 +19,14 @@ export const workItems: WorkItem[] = [
     href: "/work/rescue-analytics",
   },
   {
+    name: "Kenya county map",
+    org: "Apache Superset",
+    role: "Open-source contributor",
+    short: "Replaced the outdated Kenya map with current county boundaries. Merged July 2026 for the 7.0 release.",
+    disciplines: ["Data & AI", "Frontend"],
+    href: "https://github.com/apache/superset/pull/38019",
+  },
+  {
     name: "AI Dispatching",
     org: "Optimal Dynamics",
     role: "Tech lead",
