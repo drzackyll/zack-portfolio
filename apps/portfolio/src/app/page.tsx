@@ -27,7 +27,7 @@ export default function HomePage() {
   return (
     <div className="md:grid md:grid-cols-[400px_1fr]">
       <JsonLd data={structuredData} />
-      <div className="flex flex-col gap-10 border-b border-border-subtle bg-surface-sunken px-6 py-10 md:sticky md:top-0 md:h-screen md:justify-between md:border-b-0 md:border-r md:px-11 md:py-12">
+      <div className="flex flex-col gap-10 border-b border-border-subtle bg-surface-sunken px-6 py-10 md:sticky md:top-0 md:min-h-screen md:self-start md:justify-between md:border-b-0 md:border-r md:px-11 md:py-12">
         <div className="flex flex-col gap-6">
           <Image
             src="/images/headshot-192.webp"
@@ -77,7 +77,11 @@ export default function HomePage() {
               Résumé
             </a>
           </div>
-          <span className="text-muted">Moving to Madrid, January 2027 · open to remote</span>
+          <span className="text-muted">
+            {/* Wrap only at the middle dot, never mid-phrase. */}
+            <span className="whitespace-nowrap">Moving to Madrid, January 2027 ·</span>{" "}
+            <span className="whitespace-nowrap">open to remote</span>
+          </span>
         </div>
       </div>
 
