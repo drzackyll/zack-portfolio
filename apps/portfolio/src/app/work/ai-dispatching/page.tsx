@@ -53,7 +53,7 @@ export default function AiDispatchingPage() {
         {
           number: "05",
           title: "Shipping safely",
-          body: "Mission-critical tooling can't go down mid-shift. Feature flags (LaunchDarkly), canary deployments and instant kill-switches kept uptime at 99.99%+ while we shipped weekly.",
+          body: "Mission-critical tooling can't go down mid-shift. Feature flags (LaunchDarkly), canary deployments and instant kill-switches kept uptime at 99.99%+ as our release cadence went from biweekly to weekly to at will.",
         },
       ]}
       nextProject={{ href: "/work/rescue-analytics", title: "Dispatch analytics at Rescue.co" }}

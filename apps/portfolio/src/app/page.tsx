@@ -57,7 +57,7 @@ export default function HomePage() {
               Résumé
             </a>
           </div>
-          <span className="text-muted">Nairobi · open to remote</span>
+          <span className="text-muted">Moving to Madrid, January 2027 · open to remote</span>
         </div>
       </div>
 

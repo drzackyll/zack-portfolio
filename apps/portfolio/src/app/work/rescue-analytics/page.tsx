@@ -3,7 +3,7 @@ import { CaseStudy } from "@/components/CaseStudy";
 export default function RescueAnalyticsPage() {
   return (
     <CaseStudy
-      eyebrow="Rescue.co · Product owner & engineer · 2025–"
+      eyebrow="Rescue.co · Product owner & engineer · 2025–26"
       title="Real-time dispatch data for everyone who needs it"
       lede="I owned the product lifecycle for Rescue.co's emergency dispatch analytics platform — Superset as the shared data hub, Mapbox for live incident tracking, and role-based access so teams, partners and funders each see exactly what they should."
       heroImage={{
@@ -54,7 +54,7 @@ export default function RescueAnalyticsPage() {
         {
           number: "04",
           title: "The outcome",
-          body: "Stakeholder questions that used to take a CSV and an afternoon now take a dashboard link. Reporting suites translate operations into impact for leadership, investors and donors.",
+          body: "Questions that used to mean exporting a CSV can now be answered from a dashboard. Reporting suites translate operations into impact for leadership, investors and donors. I handed the platform over to Rescue.co's internal team.",
         },
       ]}
       nextProject={{ href: "/work/ai-dispatching", title: "AI dispatching at Optimal Dynamics" }}

@@ -8,10 +8,10 @@ export const roles = [
 
 export const experience = [
   {
-    date: "Jul 2025 — Now",
+    date: "Jul 2025 — Apr 2026",
     role: "Lead Analytics Consultant",
     org: "Rescue.co",
-    note: "Own the product lifecycle for a real-time emergency dispatch analytics platform across Kenya: requirements, roadmap, delivery and iteration.",
+    note: "Owned the product lifecycle for a real-time emergency dispatch analytics platform across Kenya: requirements, roadmap, delivery and iteration.",
   },
   {
     date: "Sep 2021 — Apr 2025",
