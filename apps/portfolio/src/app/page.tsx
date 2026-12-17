@@ -2,15 +2,35 @@ import Image from "next/image";
 import Link from "next/link";
 import { Tag } from "@zyne/ui";
 import { ProjectRows } from "@/components/ProjectRows";
+import { JsonLd } from "@/components/JsonLd";
 import { jobs, projects } from "@/content/projects";
+import { DEFAULT_DESCRIPTION, GITHUB_URL, LINKEDIN_URL, SITE_NAME, SITE_URL, pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({ description: DEFAULT_DESCRIPTION, path: "/" });
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL, publisher: { "@id": `${SITE_URL}/#person` } },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Zack Adams",
+      url: SITE_URL,
+      jobTitle: "Product lead and senior engineer",
+      sameAs: [GITHUB_URL, LINKEDIN_URL],
+    },
+  ],
+};
 
 export default function HomePage() {
   return (
     <div className="md:grid md:grid-cols-[400px_1fr]">
+      <JsonLd data={structuredData} />
       <div className="flex flex-col gap-10 border-b border-border-subtle bg-surface-sunken px-6 py-10 md:sticky md:top-0 md:h-screen md:justify-between md:border-b-0 md:border-r md:px-11 md:py-12">
         <div className="flex flex-col gap-6">
           <Image
-            src="/images/headshot.jpeg"
+            src="/images/headshot-192.webp"
             alt="Zack Adams"
             width={96}
             height={96}
@@ -47,10 +67,10 @@ export default function HomePage() {
             adams.z.d@gmail.com
           </a>
           <div className="flex gap-[18px] text-muted">
-            <a href="https://github.com/drzackyll" target="_blank" rel="noopener noreferrer" className="hover:text-strong">
+            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="hover:text-strong">
               GitHub
             </a>
-            <a href="https://www.linkedin.com/in/zacharydadams/" target="_blank" rel="noopener noreferrer" className="hover:text-strong">
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="hover:text-strong">
               LinkedIn
             </a>
             <a href="/Zack-Adams-CV.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-strong">

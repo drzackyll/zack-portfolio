@@ -3,12 +3,15 @@ import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { hankenGrotesk, jetbrainsMono, sourceSerif } from "./fonts";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_URL, socialMetadata } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Zack Adams — Product-minded engineer",
-  description: "Product lead and senior engineer building data and AI tools for people making fast, high-stakes decisions.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: DEFAULT_TITLE, template: "%s — Zack Adams" },
+  description: DEFAULT_DESCRIPTION,
   icons: { icon: "/images/monogram.svg" },
+  ...socialMetadata(DEFAULT_TITLE, DEFAULT_DESCRIPTION),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

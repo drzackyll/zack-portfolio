@@ -47,6 +47,8 @@ export function ProjectRows({ projects }: { projects: Project[] }) {
                       src={project.image}
                       alt=""
                       fill
+                      // The first row starts open: on desktop its image is the largest element above the fold.
+                      priority={index === 0}
                       className="object-cover"
                       style={{ objectPosition: project.imagePosition }}
                     />

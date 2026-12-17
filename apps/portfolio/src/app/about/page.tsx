@@ -1,16 +1,25 @@
 import Image from "next/image";
 import { Button } from "@zyne/ui";
 import { experience, roles, toolkit } from "@/content/about";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "About",
+  description:
+    "Product lead and senior engineer with 9+ years building data and AI products for UN, humanitarian and private-sector teams, from UNICEF to Rescue.co.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <div className="px-6 py-14 md:px-16 md:py-[88px]">
       <div className="grid gap-10 md:grid-cols-[1fr_1.6fr] md:gap-[72px]">
         <Image
-          src="/images/headshot.jpeg"
+          src="/images/headshot-960.webp"
           alt="Zack Adams"
           width={480}
           height={600}
+          priority
           className="aspect-[4/5] w-full rounded-xl object-cover shadow-md"
           style={{ objectPosition: "50% 20%" }}
         />
